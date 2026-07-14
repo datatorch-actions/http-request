@@ -1,0 +1,32 @@
+name: HTTP Request
+author: DataTorch
+description: Makes an HTTP request and returns the status code and response body.
+inputs:
+  url:
+    type: string
+    description: The URL to request.
+    required: true
+  method:
+    type: string
+    description: HTTP method (GET, POST, PUT, PATCH, DELETE).
+    default: GET
+  headers:
+    type: string
+    description: JSON object string of request headers, e.g. '{"content-type":"application/json"}'.
+    required: false
+    default: "{}"
+  body:
+    type: string
+    description: Request body sent as-is (set a content-type header to match).
+    required: false
+    default: ""
+outputs:
+  status:
+    type: number
+    description: HTTP response status code.
+  body:
+    type: string
+    description: Response body text.
+runs:
+  using: python
+  main: main.py
